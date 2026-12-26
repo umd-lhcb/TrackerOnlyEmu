@@ -104,7 +104,7 @@ This factor is obtained in the following way:
 
 ## nSPDHits<450 efficiency
 
-[`run2-rdx-nspdcor_lt450.py`](./scripts/run2-rdx-nspdcor_lt450.py) assigns the efficiency of the corrected nSPDHits < 450 requirement using a year-specific `nTracks` map derived from `Dstmunu` FS MC without a trigger selection. The map is derived by [`l0_nspdhits_cut_eff_ntracks.py`](../lhcb-tmp/scripts/l0_nspdhits_cut_eff_ntracks.py), after [`apply_nspdhits_JpsiK_correction.py`](../lhcb-tmp/scripts/apply_nspdhits_JpsiK_correction.py) adds a conditional-Poisson hit-count shift calibrated in `J/psi K` FS MC.
+[`run2-rdx-nspdcor_lt450.py`](./scripts/run2-rdx-nspdcor_lt450.py) assigns the efficiency of the corrected nSPDHits < 450 requirement using a year-specific `nTracks` map derived from `Dstmunu` FS MC without a trigger selection. The map is derived by [`l0_nspdhits_cut_eff_ntracks.py`](https://github.com/umd-lhcb/lhcb-ntuples-gen/blob/master/scripts/l0_nspdhits_cut_eff_ntracks.py), after [`apply_nspdhits_JpsiK_correction.py`](https://github.com/umd-lhcb/lhcb-ntuples-gen/blob/master/scripts/apply_nspdhits_JpsiK_correction.py) adds a conditional-Poisson hit-count shift calibrated in `J/psi K` FS MC.
 
 **Required input branches:** `nTracks`
 
@@ -122,7 +122,7 @@ scripts/run2-rdx-nspdcor_lt450.py samples/run2-rdx-sample.root gen/spd_eff.root
 
 ## L0Global B TIS
 
-[`run2-rdx-l0_global_tis.py`](./scripts/run2-rdx-l0_global_tis.py) looks up a year-specific L0Global $B$ TIS efficiency measured with the TISTOS method in `J/psi K` data by [`measure_and_validate_L0GlobalTIS.py`](https://github.com/umd-lhcb/lhcb-ntuples-gen/blob/master/run2-JpsiK/measure_tis/measure_and_validate_L0GlobalTIS.py), binned 8 bins of `B log(pT)` and 4 bins of `B log(pz)`. It uses true B momenta for the semileptonic signal because of the missing neutrinos, and applies a high-pT correction derived from `Dstmunu` FS (with corrected nSPDHits < 450) using [`l0_global_tis_highpT_adhoc_correction.py`](../lhcb-tmp/scripts/l0_global_tis_highpT_adhoc_correction.py) inside [`run2-L0GlobalTIS.h`](./TrackerOnlyEmu/triggers/l0/run2-L0GlobalTIS.h). A further multiplicative `nTracks` correction, derived by [`l0_global_tis_ntracks_correction.py`](../lhcb-tmp/scripts/l0_global_tis_ntracks_correction.py) as the ratio of the Boolean TIS efficiency to the mean high-pT-corrected TIS weight in `Dstmunu` FS (with corrected nSPDHits < 450), comes from the year-specific `tisbool_ratio_wtis-ntracks-nspdcorlt450-<year>.root` map.
+[`run2-rdx-l0_global_tis.py`](./scripts/run2-rdx-l0_global_tis.py) looks up a year-specific L0Global $B$ TIS efficiency measured with the TISTOS method in `J/psi K` data by [`measure_and_validate_L0GlobalTIS.py`](https://github.com/umd-lhcb/lhcb-ntuples-gen/blob/master/run2-JpsiK/measure_tis/measure_and_validate_L0GlobalTIS.py), binned 8 bins of `B log(pT)` and 4 bins of `B log(pz)`. It uses true B momenta for the semileptonic signal because of the missing neutrinos, and applies a high-pT correction derived from `Dstmunu` FS (with corrected nSPDHits < 450) using [`l0_global_tis_highpT_adhoc_correction.py`](https://github.com/umd-lhcb/lhcb-ntuples-gen/blob/master/scripts/l0_global_tis_highpT_adhoc_correction.py) inside [`run2-L0GlobalTIS.h`](./TrackerOnlyEmu/triggers/l0/run2-L0GlobalTIS.h). A further multiplicative `nTracks` correction, derived by [`l0_global_tis_ntracks_correction.py`](https://github.com/umd-lhcb/lhcb-ntuples-gen/blob/master/scripts/l0_global_tis_ntracks_correction.py) as the ratio of the Boolean TIS efficiency to the mean high-pT-corrected TIS weight in `Dstmunu` FS (with corrected nSPDHits < 450), comes from the year-specific `tisbool_ratio_wtis-ntracks-nspdcorlt450-<year>.root` map.
 
 **Required input branches:** `b0_TRUEP_Z`, `b0_TRUEPT`, `nTracks` (replacing the B prefix as appropriate)
 With `--debug`, also supply `b0_L0Global_TIS`, `FitVar_q2`, `FitVar_Mmiss2`, `FitVar_El`, and `NumSPDHits`
@@ -147,7 +147,7 @@ Both the standalone and combined runners write:
 
 ## L0Hadron D0 TOS
 
-[`run2-rdx-l0_hadron_tos.py`](./scripts/run2-rdx-l0_hadron_tos.py) in `-m xgb` mode trains or loads an XGBoost classifier and uses its predicted L0Hadron TOS probability as an event weight. The year-specific nominal model is trained on the original L0Hadron decision of `Dstmunu` FS (with corrected nSPDHits < 450), using samples prepared by [`gen_l0hadron_xgb_train_tuples_nspd_corrected.py`](../lhcb-tmp/scripts/gen_l0hadron_xgb_train_tuples_nspd_corrected.py).
+[`run2-rdx-l0_hadron_tos.py`](./scripts/run2-rdx-l0_hadron_tos.py) in `-m xgb` mode trains or loads an XGBoost classifier and uses its predicted L0Hadron TOS probability as an event weight. The year-specific nominal model is trained on the original L0Hadron decision of `Dstmunu` FS (with corrected nSPDHits < 450), using samples prepared by [`gen_l0hadron_xgb_train_tuples_nspd_corrected.py`](https://github.com/umd-lhcb/lhcb-ntuples-gen/blob/master/scripts/gen_l0hadron_xgb_train_tuples_nspd_corrected.py).
 
 **Required XGB input branches:**
 
